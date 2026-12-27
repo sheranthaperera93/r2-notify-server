@@ -9,8 +9,8 @@ RUN go mod download
 # Copy the rest of your application code
 COPY . .
 
-# Build your Go app
-RUN go build -o main .
+# Build the server entry point
+RUN go build -o main ./cmd/server
 
 # Final stage: minimal runtime image
 FROM alpine:latest
